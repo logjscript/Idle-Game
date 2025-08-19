@@ -1,0 +1,6 @@
+@Medieval_Village_Idle.Api_HostAddress = https://localhost:7216
+
+GET https://localhost:7216/Resources
+Accept: application/json
+
+###
