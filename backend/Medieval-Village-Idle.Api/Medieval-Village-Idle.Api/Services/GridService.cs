@@ -2,7 +2,7 @@ using Medieval_Village_Idle.Api.Models;
 
 namespace Medieval_Village_Idle.Api.Services;
 
-public class GridService
+public class GridService : IGridService
 {
     public Tile[,] Grid { get; set; }
 

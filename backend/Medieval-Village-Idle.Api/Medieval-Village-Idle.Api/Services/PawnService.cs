@@ -2,7 +2,7 @@ using Medieval_Village_Idle.Api.Models;
 
 namespace Medieval_Village_Idle.Api.Services;
 
-public class PawnService
+public class PawnService : IPawnService
 {
     public bool CanPawnMoveToLocation(Pawn pawn, Location location, int validMoveDistance)
     {
