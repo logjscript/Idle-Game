@@ -6,9 +6,21 @@ public class GridService
 {
     public Tile[,] Grid { get; set; }
 
-    public GridService()
+    public GridService(int arrayX, int arrayY)
     {
-        Grid = new Tile[4, 4];
+        Grid = new Tile[arrayX, arrayY];
+        InitializeGrid(arrayX, arrayY);
+    }
+
+    public void InitializeGrid(int arrayX, int arrayY)
+    {
+        for (int i = 0; i < arrayX; i++)
+        {
+            for (int j = 0; j < arrayY; j++)
+            {
+                Grid[i, j] = new Tile(new Location(i, j));
+            }
+        }
     }
 
     public bool LocationIsValid(Location location)
@@ -32,6 +44,9 @@ public class GridService
 
     public List<Tile> GetSurroundingTiles(Location location)
     {
+        if (!LocationIsValid(location))
+            throw new ArgumentOutOfRangeException(nameof(location), "Location is not valid");
+        
         var possibleSurroundingLocations = new List<Location>();
         possibleSurroundingLocations.Add(new Location(location.X + 1,  location.Y));
         possibleSurroundingLocations.Add(new Location(location.X - 1, location.Y));
